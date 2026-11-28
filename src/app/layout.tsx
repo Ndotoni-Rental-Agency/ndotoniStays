@@ -8,6 +8,7 @@ import { ClientProviders } from '@/components/providers/ClientProviders';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import WhatsAppFAB from '@/components/ui/WhatsAppFAB';
+import { GoogleAdsMeasurement } from '@/components/analytics/GoogleAdsMeasurement';
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -89,6 +90,7 @@ export default function RootLayout({
           <WhatsAppFAB />
         </ClientProviders>
         <Analytics />
+        <GoogleAdsMeasurement />
         <SpeedInsights />
       </body>
     </html>

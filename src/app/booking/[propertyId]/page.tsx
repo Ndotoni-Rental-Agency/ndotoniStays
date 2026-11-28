@@ -21,6 +21,7 @@ import { resolveGuestManualPaymentOptions } from '@/lib/guestManualPaymentOption
 import { SERVICE_FEE_ENABLED } from '@/constants/pricing';
 import { locationLine } from '@/lib/location/format';
 import { pendingReferral } from '@/lib/referral/attribution';
+import { recordBookingRequest } from '@/lib/ads-measurement';
 
 type PaymentMethod = 'mobile_money' | 'card';
 type PaymentOption = 'full' | 'deposit';
@@ -193,6 +194,8 @@ export default function BookingPage() {
 
       const createdBooking = bookingResponse.createBooking?.booking;
       if (!createdBooking) throw new Error('Failed to create booking');
+
+      recordBookingRequest(createdBooking.bookingId);
 
       setBookingId(createdBooking.bookingId);
       setBookingData(createdBooking);

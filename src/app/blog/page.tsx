@@ -15,18 +15,18 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const [lead, ...rest] = blogPosts;
+  const [lead] = blogPosts;
   const occasions = Array.from(new Map(blogPosts.map(p => [p.stayCategory + p.region, p])).values());
-  return <div className="bg-ink-50 pb-20 text-ink-900">
-    <header className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8 lg:pt-14">
+  return <div className="bg-white pb-20 text-ink-900">
+    <header className="mx-auto max-w-6xl px-5 pt-10 sm:px-8 lg:px-8 lg:pt-14">
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Stay guides</p>
-      <div className="mt-4 grid gap-4 md:grid-cols-[1.5fr_1fr] md:items-end">
-        <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.035em] sm:text-6xl">A place for your plans.<span className="block text-brand-600">Details before you book.</span></h1>
-        <p className="max-w-md text-base leading-7 text-ink-500 md:justify-self-end">Choosing an apartment, planning a birthday or finding a room in Dodoma? Start with the questions that change what you book.</p>
+      <div className="mt-4 grid gap-4 md:grid-cols-[1.4fr_1fr] md:items-end">
+        <h1 className="max-w-3xl text-[36px] font-semibold leading-[1.12] tracking-[-0.025em] sm:text-[52px]">Guides to stays and spaces in Tanzania.</h1>
+        <p className="max-w-md text-base leading-7 text-ink-600 md:justify-self-end">Choosing an apartment, planning a birthday or finding a room in Dodoma? Start with the questions that change what you book.</p>
       </div>
 
-      <Link href={`/blog/${lead.slug}`} className="group mt-10 grid overflow-hidden rounded-3xl bg-white ring-1 ring-ink-100 transition-shadow hover:shadow-xl hover:shadow-ink-900/5 lg:grid-cols-[1.4fr_1fr]">
-        <Cover photo={photography[lead.photo!]} label={lead.category} index={0} priority sizes="(max-width: 1023px) 100vw, 60vw" className="aspect-[16/10] rounded-none lg:aspect-auto lg:min-h-[420px]" />
+      <Link href={`/blog/${lead.slug}`} className="group mt-10 grid overflow-hidden rounded-3xl bg-white ring-1 ring-ink-200 transition-colors hover:bg-ink-50 lg:grid-cols-[1.4fr_1fr]">
+        <Cover photo={photography[lead.photo!]} label={lead.category} index={0} priority sizes="(max-width: 1023px) 100vw, 60vw" className="aspect-[16/10] rounded-none lg:aspect-auto lg:min-h-[340px]" />
         <div className="flex flex-col justify-center p-6 sm:p-10">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Featured · {lead.region}</p>
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight group-hover:text-brand-700 sm:text-4xl">{lead.title}</h2>
@@ -43,9 +43,9 @@ export default function BlogPage() {
       </nav>
     </header>
 
-    <div className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-6xl px-5 pt-12 sm:px-8 lg:px-8">
       <h2 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">All guides</h2>
-      <BlogExplorer posts={rest.map(p => ({ slug: p.slug, title: p.title, description: p.description, category: p.category, date: p.updated || p.date, minutes: readingMinutes(p), photo: p.photo === undefined ? undefined : photography[p.photo] }))} />
+      <BlogExplorer posts={blogPosts.map(p => ({ slug: p.slug, title: p.title, description: p.description, category: p.category, date: p.updated || p.date, minutes: readingMinutes(p), photo: p.photo === undefined ? undefined : photography[p.photo] }))} />
 
       <aside className="mt-20 flex flex-col gap-6 rounded-3xl bg-brand-900 p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-12">
         <div>

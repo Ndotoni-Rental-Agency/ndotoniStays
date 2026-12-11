@@ -88,73 +88,229 @@ export const blogPosts: StayGuide[] = [
     ],
   },
   {
-    slug: 'monthly-furnished-stays-dar-es-salaam',
-    title: 'Staying a month or longer in Dar es Salaam: furnished stays guide',
-    description: 'What to check when booking a furnished place for several weeks — total cost, utilities, cleaning, working setup and flexibility.',
-    category: 'Longer stays', date: '2026-11-07', region: 'Dar es Salaam', stayCategory: 'NIGHTLY_STAY', photo: 1,
-    intro: 'Relocating, on a project or between homes? A furnished stay for a few weeks gives you time to settle without signing a long lease. Longer stays bring different questions, though — about utilities, cleaning and what happens if your plans change.',
-    takeaways: [
-      'Ask whether electricity, water and Wi-Fi are included for long stays.',
-      'Agree on cleaning frequency and laundry up front.',
-      'Check the cancellation terms against how likely your dates are to move.',
-      'Staying many months? Compare with a long-term rental on ndotoni.com.',
+    "slug": "monthly-furnished-stays-dar-es-salaam",
+    "title": "Furnished monthly stays in Dar es Salaam: compare the full cost",
+    "description": "What is included in a month’s stay? Compare electricity, cleaning, internet and date-change terms before booking a furnished apartment.",
+    "category": "Longer stays",
+    "date": "2026-11-07",
+    "region": "Dar es Salaam",
+    "stayCategory": "NIGHTLY_STAY",
+    "photo": 1,
+    "intro": "Thirty nights at an apartment is a different purchase from a weekend away. You will buy groceries, do laundry and probably need somewhere to work. Before agreeing a monthly stay in Dar, ask for one quote covering your exact dates and a written list of what you will pay separately.",
+    "takeaways": [
+      "Compare the total for the same dates, not a nightly rate multiplied by 30.",
+      "Ask who pays for LUKU, water, internet and cleaning.",
+      "Check the furniture and appliances in the actual unit you will occupy.",
+      "Agree extension and early-departure terms before paying."
     ],
-    sections: [
-      { title: 'Ask about the costs that grow with time', blocks: [
-        { p: 'For a weekend, small extras barely matter. Over a month they add up. Before booking, ask the host directly:' },
-        { checklist: [
-          'Is electricity (LUKU) included, capped, or paid separately?',
-          'Is water included, and is there a storage tank?',
-          'Is Wi-Fi included, and how fast is it in practice?',
-          'How often is the unit cleaned, and are linens changed?',
-          'Is laundry available in the unit or nearby?',
-        ] },
-      ] },
-      { title: 'Set up for working', blocks: [
-        { p: 'If you will work from the apartment, ask for a photo of the desk or table and confirm the connection. Keep a mobile data bundle as a backup — useful during outages anywhere.' },
-      ] },
-      { title: 'Plan for changes', blocks: [
-        { p: 'Read the cancellation policy carefully and ask how the host handles extending or shortening a stay. Keep that conversation in the chat so there is a record.' },
-        { tip: 'Staying for six months or more? A long-term rental can work out cheaper. Browse unfurnished and furnished homes on [ndotoni.com](https://www.ndotoni.com/search).', title: 'Staying much longer?' },
-      ] },
+    "sections": [
+      {
+        "title": "Ask for a quote with the extras separated",
+        "blocks": [
+          {
+            "p": "A monthly quote may include different services from a short booking at the same property. Send your arrival and departure dates, the number of people staying and any visitors you expect. Ask the host to separate the accommodation charge from other costs."
+          },
+          {
+            "table": {
+              "head": [
+                "Cost",
+                "Ask the host"
+              ],
+              "rows": [
+                [
+                  "Electricity",
+                  "Is LUKU included, capped at a stated amount, or bought by the guest?"
+                ],
+                [
+                  "Water and internet",
+                  "Are these included for the full stay? Are there usage limits?"
+                ],
+                [
+                  "Cleaning and linen",
+                  "How many visits or changes are included, and what costs extra?"
+                ],
+                [
+                  "Laundry",
+                  "Is there a working machine, or a separate laundry charge?"
+                ],
+                [
+                  "Deposits and fees",
+                  "What is payable, when, and under what conditions is it returned?"
+                ]
+              ]
+            }
+          },
+          {
+            "p": "Keep the quote with your booking confirmation. If a service is important to your budget, ask for an amount or a clear rule rather than “we will sort it out later”."
+          }
+        ]
+      },
+      {
+        "title": "Check the unit you will live in",
+        "blocks": [
+          {
+            "p": "Photos of a building or a similar apartment are not enough for a month. Ask which unit is being offered and request current photos of its kitchen, bathroom and sleeping area."
+          },
+          {
+            "checklist": [
+              "A fridge and cooking equipment suitable for your meals",
+              "A table and chair if you will work or study",
+              "Storage for clothes and somewhere to dry laundry",
+              "Working fans or air conditioning, and how their electricity is paid",
+              "Water supply and the arrangement during an outage"
+            ]
+          },
+          {
+            "p": "If you need internet for calls, ask about coverage at the desk rather than only in the reception area. Check your own phone signal when you visit."
+          }
+        ]
+      },
+      {
+        "title": "Agree what happens when your dates change",
+        "blocks": [
+          {
+            "p": "An extension is a new availability question: the apartment may already have another booking. Ask when you must confirm extra nights, what rate would apply and whether moving to another unit is a possibility."
+          },
+          {
+            "p": "For an early departure, read the booking’s cancellation terms and ask which charges would remain payable. Do not assume that a quoted monthly price will simply be divided by the nights used."
+          },
+          {
+            "title": "Before you confirm",
+            "tip": "“Please confirm the full total for [dates], the bills I pay separately, the cleaning schedule and the terms if I leave early or need another week.”"
+          }
+        ]
+      },
+      {
+        "title": "Compare a longer rental as a separate option",
+        "blocks": [
+          {
+            "p": "If your plans extend beyond a short visit, compare the monthly stay with a [long-term rental on Ndotoni](https://www.ndotoni.com/search). Check the furniture, advance rent, deposit, bills and moving costs on each option. A lower advertised monthly rent does not by itself tell you which needs less money upfront."
+          },
+          {
+            "p": "[Browse Dar stays](/places-to-stay/dar-es-salaam) and use your full dates when checking availability."
+          }
+        ]
+      }
     ],
-    faqs: [
-      { q: 'Do hosts offer discounts for monthly stays?', a: 'Some do. Enter your full dates to see the total, and ask the host if anything differs for longer bookings.' },
+    "faqs": [
+      {
+        "q": "Is a monthly discount automatic?",
+        "a": "Do not assume one applies. Check the total shown for your full dates and confirm any separate monthly offer with the host before booking."
+      },
+      {
+        "q": "Can I view the apartment first?",
+        "a": "Ask whether a viewing can be arranged. Confirm the exact unit and appointment before travelling; an occupied apartment may not be available to view immediately."
+      }
     ],
+    "updated": "2026-12-10"
   },
   {
-    slug: 'beach-stays-dar-es-salaam',
-    title: 'Beach stays in Dar es Salaam: what to check before booking',
-    description: 'Plan a coastal break with practical checks for beach access, facilities, transport and booking terms.',
-    category: 'Beach escapes', date: '2026-11-07', region: 'Dar es Salaam', stayCategory: 'BEACH',
-    intro: 'A sea view, a place near the coast and direct beach access are three different experiences. Before you book a beach escape, find out exactly which one you are getting.',
-    takeaways: [
-      'Ask if the stay is beachfront, or a walk or drive from the shore.',
-      'Confirm whether beach access is public, private or through another venue.',
-      'For children, ask specifically about pools, balconies and open water.',
-      'Check how you will get there and back, especially across to Kigamboni.',
+    "slug": "beach-stays-dar-es-salaam",
+    "title": "Beach stays in Dar es Salaam: sea view or beach access?",
+    "description": "Check the walk to the beach, access charges, transport and facilities before choosing a coastal stay in Dar es Salaam.",
+    "category": "Beach escapes",
+    "date": "2026-11-07",
+    "region": "Dar es Salaam",
+    "stayCategory": "BEACH",
+    "intro": "A balcony facing the sea does not tell you how to reach the beach. There may be a road, another property or a paid entrance between the apartment and the shore. Before booking a coastal stay in Dar, ask the host to explain the actual route you will take.",
+    "takeaways": [
+      "Ask for the route to the shore, not just a distance on the map.",
+      "Confirm whether beach or pool access has a separate charge.",
+      "Plan transport and meals as well as the room.",
+      "Check visitor rules if friends will join you for the day."
     ],
-    sections: [
-      { title: 'Clarify what “beach” means for each listing', blocks: [
-        { checklist: [
-          'Is the property directly on the beach?',
-          'If not, how far is the walk or drive to the shore?',
-          'Is access public, private, or through a hotel or club (and is there an entry charge)?',
-          'Is the beach suitable for swimming at the time of year you are visiting?',
-        ] },
-        { p: 'Popular coastal areas around the city include the northern beaches — Mbezi Beach, Kunduchi and beyond — and Kigamboni, across the harbour, reached by the Nyerere Bridge or the ferry.' },
-      ] },
-      { title: 'Check the practical details', blocks: [
-        { p: 'Confirm transport, parking, food options and cooking facilities. For a group, check sleeping capacity and visitor rules separately — the number of overnight guests can differ from the number allowed to visit.' },
-        { warn: 'Travelling with children? Ask about pool fencing, balcony railings and access to open water, and agree who is supervising.', title: 'Safety with children' },
-      ] },
-      { title: 'Make the booking fit your plans', blocks: [
-        { p: 'Enter your dates to check availability and the final total. Read cancellation and check-in terms, especially if you are coordinating transport or several guests.' },
-      ] },
+    "sections": [
+      {
+        "title": "Find out what “near the beach” means",
+        "blocks": [
+          {
+            "table": {
+              "head": [
+                "Listing detail",
+                "What is still worth asking"
+              ],
+              "rows": [
+                [
+                  "Sea view",
+                  "Can you reach the beach from the property, and by which entrance?"
+                ],
+                [
+                  "Beachfront",
+                  "Is there direct guest access, or a boundary or restricted area?"
+                ],
+                [
+                  "Walking distance",
+                  "Is the route practical with children, bags or after dark?"
+                ],
+                [
+                  "Pool shown in photos",
+                  "Is this pool included for this unit and these dates?"
+                ]
+              ]
+            }
+          },
+          {
+            "p": "Ask for a recent photo or a description of the access route. If you plan to spend most of the day by the water, check where toilets, shade and food are available."
+          }
+        ]
+      },
+      {
+        "title": "Choose the coast around your journey",
+        "blocks": [
+          {
+            "p": "Compare the pin for the stay with where your group is coming from and where you need to go afterwards. For Kigamboni, decide whether your journey will use the bridge or ferry; for northern coastal stays, check the route to the particular property rather than treating every beach area as the same destination."
+          },
+          {
+            "p": "Ask about the final approach, parking and transport for the return journey. If you will arrive late, confirm who will open the gate and whether you can get food at that time."
+          },
+          {
+            "p": "[Browse Dar es Salaam stays](/places-to-stay/dar-es-salaam), then compare the exact locations of the coastal options."
+          }
+        ]
+      },
+      {
+        "title": "Separate a day out from an overnight booking",
+        "blocks": [
+          {
+            "p": "Tell the host if friends will visit without sleeping over. Ask for the permitted visitor count, visiting hours and any extra charges. For a birthday or gathering, read the [party-booking guide](/blog/party-venues-dar-es-salaam) and get event permission separately."
+          },
+          {
+            "checklist": [
+              "Access and charges for the beach, pool or nearby venue",
+              "Kitchen equipment, drinking water and food arrangements",
+              "Shower facilities and towels after swimming",
+              "Visitor rules, parking and departure time"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Ask about conditions for your dates",
+        "blocks": [
+          {
+            "p": "Ask the host about current beach access and local conditions, and seek local advice before entering the water. Do not infer swimming conditions from a sunny listing photo."
+          },
+          {
+            "p": "For children, look closely at how the house, pool and open water are separated. Confirm who will supervise them and choose a setup that works for your group."
+          },
+          {
+            "title": "A useful enquiry",
+            "tip": "“We are [guests] visiting on [dates]. Is beach and pool access included? Please describe the route to the shore, any entry charges and the rules for day visitors.”"
+          }
+        ]
+      }
     ],
-    faqs: [
-      { q: 'Does a beach-category listing include private beach access?', a: 'Not necessarily. Category membership comes from the listing; confirm beach access and facilities with the host.' },
+    "faqs": [
+      {
+        "q": "Does the beach category guarantee private access?",
+        "a": "No. Check the access arrangement for the individual listing. A category label does not explain ownership, entry charges or swimming conditions."
+      },
+      {
+        "q": "Can I book only for the day?",
+        "a": "Ask the host whether day use is offered and what hours and charges apply. An overnight rate is not a day-use quote."
+      }
     ],
+    "updated": "2026-12-10"
   },
   {
     slug: 'where-to-stay-dodoma-business',
@@ -404,77 +560,211 @@ export const blogPosts: StayGuide[] = [
     ],
   },
   {
-    slug: 'meeting-spaces-dar-es-salaam',
-    title: 'Meeting and workshop spaces in Dar es Salaam: a checklist',
-    description: 'Choose a space for a team meeting, training or workshop — seating, connectivity, power, catering and access.',
-    category: 'Meetings', date: '2026-11-07', region: 'Dar es Salaam', stayCategory: 'MEETING',
-    intro: 'A small off-site, a board meeting, a training day: a private space keeps people focused. Use this checklist to make sure the room works before anyone arrives.',
-    takeaways: [
-      'Confirm seating capacity in the layout you need (boardroom, classroom, U-shape).',
-      'Test Wi-Fi and ask about power backup for a full day.',
-      'Check screen, projector or TV, and the cables for your laptop.',
-      'Agree catering, water and break arrangements.',
+    "slug": "meeting-spaces-dar-es-salaam",
+    "title": "Booking a meeting space in Dar: seats, power and the full quote",
+    "description": "Plan a team meeting or workshop with the right seating, internet, presentation equipment and access arrangements.",
+    "category": "Meetings",
+    "date": "2026-11-07",
+    "region": "Dar es Salaam",
+    "stayCategory": "MEETING",
+    "intro": "“Seats twenty” could mean twenty chairs in rows, with nowhere to put a laptop. Start with what people will do in the room: discuss, write, watch a presentation or join a video call. Then ask the host to confirm a layout and quote for that plan.",
+    "takeaways": [
+      "Give the attendee count and seating layout together.",
+      "Include setup and packing time in the booking hours.",
+      "Confirm the equipment and connections you will actually use.",
+      "Separate room hire from refreshments, equipment and overtime."
     ],
-    sections: [
-      { title: 'Room and setup', blocks: [
-        { checklist: [
-          'Seats available in your preferred layout',
-          'Tables for writing or laptops',
-          'Air conditioning or ventilation for the full group',
-          'Whiteboard or flip chart',
-          'Screen or TV and the right cable (HDMI/USB-C)',
-        ] },
-      ] },
-      { title: 'Connectivity and power', blocks: [
-        { p: 'Ask the host for the Wi-Fi speed and whether it handles several people on video calls at once. Ask about generator or inverter backup — and bring a mobile hotspot as a fallback.' },
-      ] },
-      { title: 'Food, access and timing', blocks: [
-        { checklist: [
-          'Can you bring in catering? Is there a kitchen or serving area?',
-          'Drinking water, tea and coffee — included or extra?',
-          'Parking for attendees',
-          'Earliest arrival for setup and latest departure',
-          'Accessibility for anyone with limited mobility',
-        ] },
-      ] },
+    "sections": [
+      {
+        "title": "Describe the meeting before asking the price",
+        "blocks": [
+          {
+            "p": "Send the date, attendee count and working hours. Explain whether you need tables for everyone, space for group work or a single discussion table. Ask for a photo of the proposed setup rather than relying on a maximum-capacity number."
+          },
+          {
+            "table": {
+              "head": [
+                "Your activity",
+                "Detail to confirm"
+              ],
+              "rows": [
+                [
+                  "Training with laptops",
+                  "Tables, sockets and room to move between seats"
+                ],
+                [
+                  "Presentation",
+                  "A visible screen, working connection and the right cable"
+                ],
+                [
+                  "Video meeting",
+                  "Wi-Fi in the room, audio and a quiet enough environment"
+                ],
+                [
+                  "Group work",
+                  "Separate work areas and permission to move furniture"
+                ]
+              ]
+            }
+          },
+          {
+            "p": "Check entrances, steps, bathrooms and the route from parking for anyone who needs easier access."
+          }
+        ]
+      },
+      {
+        "title": "Check equipment before people arrive",
+        "blocks": [
+          {
+            "p": "Name the laptop connection you will bring and ask who provides the adapter. If a screen or projector is essential, arrange a test or request confirmation of the exact equipment. “Available” does not always mean included in room hire."
+          },
+          {
+            "p": "Ask what remains powered during an outage: lights, sockets, internet equipment and air conditioning may have different backup arrangements. For online sessions, have a fallback plan appropriate to your meeting."
+          }
+        ]
+      },
+      {
+        "title": "Compare the complete hire period",
+        "blocks": [
+          {
+            "table": {
+              "head": [
+                "Part of the booking",
+                "Question"
+              ],
+              "rows": [
+                [
+                  "Setup",
+                  "When can the organiser and suppliers enter?"
+                ],
+                [
+                  "Refreshments",
+                  "Are water, tea, meals or outside catering included or allowed?"
+                ],
+                [
+                  "Equipment",
+                  "Which items are included and which are hired separately?"
+                ],
+                [
+                  "Overtime",
+                  "What happens if the meeting or packing runs late?"
+                ],
+                [
+                  "Documents",
+                  "What receipt or invoice can be issued?"
+                ]
+              ]
+            }
+          },
+          {
+            "p": "Confirm the total for your hours and headcount before paying. Keep the room layout, included equipment and cancellation terms with the booking."
+          }
+        ]
+      },
+      {
+        "title": "Send one brief to every venue",
+        "blocks": [
+          {
+            "title": "Copy and adapt",
+            "tip": "“We need a room on [date] for [people], seated [layout]. The meeting runs [hours], with setup from [time]. We need [screen/Wi-Fi/other equipment] and [refreshments]. Please confirm the full charge, access arrangements and cancellation terms.”"
+          },
+          {
+            "p": "[Browse Dar spaces](/places-to-stay/dar-es-salaam) and check the facilities on each listing. If the gathering includes music or a celebration, ask about those rules separately."
+          }
+        ]
+      }
     ],
-    faqs: [
-      { q: 'Can I get an invoice for my company?', a: 'Ask the host before booking what documentation they can provide.' },
+    "faqs": [
+      {
+        "q": "Is a meeting-category listing equipped for presentations?",
+        "a": "Check the individual listing and ask for the equipment you need. Category membership does not confirm a projector, screen or reliable video-call setup."
+      },
+      {
+        "q": "Can I bring outside food?",
+        "a": "Ask the host about outside catering, kitchen access, serving areas and cleaning before arranging a supplier."
+      }
     ],
+    "updated": "2026-12-10"
   },
   {
-    slug: 'safari-stays-arusha',
-    title: 'Safari stays in Arusha: planning your base',
-    description: 'How to choose a place to stay in Arusha before or after a safari — location, early starts, luggage and what to confirm with your host.',
-    category: 'Safari', date: '2026-11-07', region: 'Arusha', stayCategory: 'SAFARI',
-    intro: 'Arusha is the gateway to Tanzania’s northern safari circuit, including Tarangire, Lake Manyara, Ngorongoro and the Serengeti. Most travellers spend a night or two here before or after their trip, so the right base is about easy logistics and a good night’s sleep.',
-    takeaways: [
-      'Ask your safari operator where they pick up, then choose a stay nearby.',
-      'Confirm early check-out and breakfast for dawn departures.',
-      'Ask whether you can store luggage while you are on safari.',
-      'Allow for travel time from Kilimanjaro or Arusha airport.',
+    "slug": "safari-stays-arusha",
+    "title": "Where to stay in Arusha before a safari: plan the handover",
+    "description": "Coordinate your Arusha stay with airport arrival, safari pickup, luggage storage and your return night.",
+    "category": "Safari",
+    "date": "2026-11-07",
+    "region": "Arusha",
+    "stayCategory": "SAFARI",
+    "intro": "Your first safari morning starts at the accommodation, not at the park gate. Before choosing a room in Arusha, ask your operator for the pickup time and place. Then book somewhere that can handle your arrival, early departure and any bags you need to leave behind.",
+    "takeaways": [
+      "Confirm the pickup pin with your operator before booking.",
+      "Tell the host about late arrival or an early departure.",
+      "Agree luggage storage and collection separately from the room.",
+      "Keep the return night flexible enough for your itinerary."
     ],
-    sections: [
-      { title: 'Choose around pickup and arrival', blocks: [
-        { p: 'Safari operators usually collect guests from their accommodation or a set meeting point. Check this first. If you are flying in, factor in the drive from Kilimanjaro International Airport or Arusha Airport.' },
-      ] },
-      { title: 'Confirm what early starts need', blocks: [
-        { checklist: [
-          'Check-out possible before sunrise?',
-          'Breakfast or a packed breakfast available early?',
-          'Secure luggage storage while you are away',
-          'Laundry before or after your safari',
-          'Hot water and a reliable power supply',
-        ] },
-      ] },
-      { title: 'Make the most of the extra day', blocks: [
-        { p: 'If you have time, ask your host about local experiences: coffee farms on the slopes of Mount Meru, Arusha National Park for a short game drive or walk, or the town’s markets.' },
-        { tip: 'Book your Arusha stay for the night before and the night after your safari at the same time — one less thing to arrange on a tired arrival.', title: 'Book both ends' },
-      ] },
+    "sections": [
+      {
+        "title": "Match the room to the pickup plan",
+        "blocks": [
+          {
+            "p": "Send the accommodation pin to your operator and ask whether pickup is included there. If the meeting point is elsewhere, work out how you will reach it with your bags at the required time. Do not assume every Arusha address is within the operator’s pickup area."
+          },
+          {
+            "p": "For an airport arrival, confirm which airport is on your itinerary and who is arranging the transfer. Send the host your expected arrival time and ask how check-in works if you are delayed."
+          }
+        ]
+      },
+      {
+        "title": "Make the early start practical",
+        "blocks": [
+          {
+            "checklist": [
+              "Gate access and the person to contact before reception opens",
+              "Breakfast timing, or whether food can be arranged in advance",
+              "Hot water and any timing restrictions",
+              "A place to settle room charges before departure",
+              "Transport to the meeting point if pickup is not at the stay"
+            ]
+          },
+          {
+            "p": "Ask these questions before arrival. A message sent after a late flight may leave little time for the host to arrange breakfast or transport."
+          }
+        ]
+      },
+      {
+        "title": "Agree the luggage handover",
+        "blocks": [
+          {
+            "p": "If you are leaving a suitcase, ask whether storage is available while you are away, where it is kept, who can access it and when you can collect it. Confirm any charge and whether collection is possible if your return is late."
+          },
+          {
+            "title": "Keep the arrangements together",
+            "tip": "Save the host contact, pickup pin and luggage agreement where you can access them during the trip. Ask the operator what luggage you should take on safari."
+          }
+        ]
+      },
+      {
+        "title": "Plan the night you return",
+        "blocks": [
+          {
+            "p": "Ask your operator for the expected return window before arranging a fixed check-in or onward journey. If you want the same accommodation afterwards, check availability for that night rather than assuming it can be extended on arrival."
+          },
+          {
+            "p": "[Compare Arusha stays](/places-to-stay/arusha). The accommodation category alone does not include park entry, transport or game drives; check any package inclusions explicitly with the provider."
+          }
+        ]
+      }
     ],
-    faqs: [
-      { q: 'Do safari stays include game drives?', a: 'Usually not. A stay listed in the safari category is accommodation; book drives and park fees through a licensed operator unless the host confirms otherwise.' },
+    "faqs": [
+      {
+        "q": "Does the stay include a safari?",
+        "a": "Treat the booking as accommodation unless the provider gives a clear package description and price. Confirm transport, activities and fees separately."
+      },
+      {
+        "q": "Can I leave bags without booking another night?",
+        "a": "Ask the property. Storage arrangements, charges and collection hours can differ from room-booking terms."
+      }
     ],
+    "updated": "2026-12-10"
   },
 ];
 

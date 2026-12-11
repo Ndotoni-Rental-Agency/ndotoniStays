@@ -21,8 +21,8 @@ export default function BlogPage() {
     <header className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8 lg:pt-14">
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">Stay guides</p>
       <div className="mt-4 grid gap-4 md:grid-cols-[1.5fr_1fr] md:items-end">
-        <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.035em] sm:text-6xl">Plan the stay,<span className="block text-brand-600">enjoy the trip.</span></h1>
-        <p className="max-w-md text-base leading-7 text-ink-500 md:justify-self-end">Practical checklists for city breaks, longer stays, business trips and celebrations across Tanzania — with real places to book.</p>
+        <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.035em] sm:text-6xl">A place for your plans.<span className="block text-brand-600">Details before you book.</span></h1>
+        <p className="max-w-md text-base leading-7 text-ink-500 md:justify-self-end">Choosing an apartment, planning a birthday or finding a room in Dodoma? Start with the questions that change what you book.</p>
       </div>
 
       <Link href={`/blog/${lead.slug}`} className="group mt-10 grid overflow-hidden rounded-3xl bg-white ring-1 ring-ink-100 transition-shadow hover:shadow-xl hover:shadow-ink-900/5 lg:grid-cols-[1.4fr_1fr]">
@@ -49,8 +49,8 @@ export default function BlogPage() {
 
       <aside className="mt-20 flex flex-col gap-6 rounded-3xl bg-brand-900 p-8 text-white sm:flex-row sm:items-center sm:justify-between sm:p-12">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-200">Make room for a little adventure</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Find somewhere that feels like you.</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-200">Browse the listings</p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Choose a place. Check the details.</h2>
         </div>
         <Link href="/search" className="inline-flex w-fit flex-none items-center gap-2 rounded-full bg-brand-600 px-6 py-3.5 font-semibold text-white hover:bg-brand-500">Explore stays <ArrowRight size={18} aria-hidden="true" /></Link>
       </aside>

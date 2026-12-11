@@ -37,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   const blogPages: MetadataRoute.Sitemap = blogPosts.map(post => ({
     url: `${BASE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.date), changeFrequency: 'monthly', priority: 0.7,
+    lastModified: new Date(post.updated || post.date), changeFrequency: 'monthly', priority: 0.7,
   }));
   staticPages.push({ url: `${BASE_URL}/blog`, changeFrequency: 'weekly', priority: 0.8 });
   // Preserve the existing category URLs while their indexing strategy is reviewed separately.

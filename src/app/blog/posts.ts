@@ -25,8 +25,8 @@ export const blogPosts: StayGuide[] = [
     slug: 'short-stay-apartments-dar-es-salaam',
     title: 'Short-stay apartments in Dar es Salaam: how to choose',
     description: 'Compare location, the full booking total and the amenities you will actually use before choosing a furnished stay in Dar es Salaam.',
-    category: 'City stays', date: '2026-11-07', region: 'Dar es Salaam', stayCategory: 'NIGHTLY_STAY', photo: 0,
-    intro: 'Dar es Salaam is big, and traffic shapes every plan. The best apartment for your trip is the one closest to where you actually need to be, with the few things you rely on confirmed before you arrive.',
+    category: 'City stays', date: '2026-11-07', updated: '2026-12-10', region: 'Dar es Salaam', stayCategory: 'NIGHTLY_STAY', photo: 0,
+    intro: 'Before you compare sofas and swimming pools, put your main destination on a map. An apartment can look close to a meeting, hospital or family event and still mean a difficult journey at the time you need to travel. Start with the route, then compare the total charge and the room details.',
     takeaways: [
       'Pick the area by your itinerary, not by the neighbourhood’s reputation.',
       'Compare options using the same dates and guest count, so totals are comparable.',
@@ -34,6 +34,22 @@ export const blogPosts: StayGuide[] = [
       'Read the cancellation terms before you pay.',
     ],
     sections: [
+      {
+        "title": "Send the same brief to each host",
+        "blocks": [
+          {
+            "p": "Write down your dates, the number of adults and children, your main destination and the most you can spend for the whole visit. Use those same details when comparing apartments so you are comparing the same trip."
+          },
+          {
+            "tip": "“I need a stay from [arrival] to [departure] for [guests]. I will travel to [destination] at [time]. My total budget is [amount and currency]. Can you confirm the full charge, location pin and check-in arrangements?”",
+            "title": "A useful first enquiry"
+          },
+          {
+            "p": "[Browse Dar es Salaam stays](/places-to-stay/dar-es-salaam), or use the date search to narrow the options. If you want to invite visitors or hold a celebration, read the [house-party guide](/blog/party-venues-dar-es-salaam) before booking."
+          }
+        ]
+      },
+
       { title: 'Start with where you need to be', blocks: [
         { p: 'List the places you will visit most — an office, family, a hospital, an event venue — and the times you need to get there. Then look at each property’s location against that list.' },
         { table: { head: ['If your trip is mostly…', 'Start looking around'], rows: [
@@ -144,8 +160,8 @@ export const blogPosts: StayGuide[] = [
     slug: 'where-to-stay-dodoma-business',
     title: 'Where to stay in Dodoma for a business trip',
     description: 'Choose a Dodoma stay around your meeting location, working needs and arrival schedule.',
-    category: 'Business travel', date: '2026-11-07', region: 'Dodoma', stayCategory: 'NIGHTLY_STAY', photo: 2,
-    intro: 'Dodoma is Tanzania’s capital, and many visits revolve around government offices, Parliament sessions and conferences. A good base is one that keeps your mornings short and your evenings productive.',
+    category: 'Business travel', date: '2026-11-07', updated: '2026-12-10', region: 'Dodoma', stayCategory: 'NIGHTLY_STAY', photo: 2,
+    intro: 'Start with the address of your appointment. “Dodoma” alone is not enough to choose a room: a listing that suits a visit to the city centre may mean a different journey for work in Mtumba. Compare the property pin with the place you need to reach, then check arrival arrangements and the facilities you will use.',
     takeaways: [
       'Choose by distance to your meeting venue, not by the city name.',
       'Confirm Wi-Fi, a workspace and power backup directly with the host.',
@@ -153,6 +169,52 @@ export const blogPosts: StayGuide[] = [
       'Book early around busy periods such as Parliament sessions.',
     ],
     sections: [
+      {
+        "title": "Compare the address before the room photos",
+        "blocks": [
+          {
+            "p": "Save the pin for your office, conference or appointment and open each property location beside it. Ask the host to confirm the entrance and street, particularly if you will arrive after dark. Do not assume a hotel name or neighbourhood label tells you the journey time."
+          },
+          {
+            "table": {
+              "head": [
+                "If you need…",
+                "Ask before booking"
+              ],
+              "rows": [
+                [
+                  "An early start",
+                  "Can I leave at my required time, and can transport be arranged?"
+                ],
+                [
+                  "A late arrival",
+                  "Who will meet me, and how will I get in if my bus or flight is delayed?"
+                ],
+                [
+                  "A place to work",
+                  "Is there a desk or table in my room, and does Wi-Fi reach it?"
+                ],
+                [
+                  "Documents for work",
+                  "What receipt or invoice can be issued for this booking?"
+                ]
+              ]
+            }
+          },
+          {
+            "p": "[Compare places to stay in Dodoma](/places-to-stay/dodoma). Check the exact room as well as the property: air conditioning, bathrooms and workspaces may differ between units."
+          }
+        ]
+      },
+      {
+        "title": "Ask for a quote for your whole visit",
+        "blocks": [
+          {
+            "p": "Send the same dates and guest count to each host. Compare the total payable, what is included and the cancellation terms. If your work dates may move, ask how a date change would affect the price before choosing a non-refundable option."
+          }
+        ]
+      },
+
       { title: 'Plan around your appointments', blocks: [
         { p: 'Check each property’s location against your meeting venue. Ask the host about taxis or ride-hailing in the area, parking, and access for an early departure or late arrival.' },
         { tip: 'Demand for accommodation can rise when Parliament is in session or a large conference is on. If your dates overlap, book early.', title: 'Timing' },
@@ -176,10 +238,10 @@ export const blogPosts: StayGuide[] = [
   },
   {
     slug: 'party-venues-dar-es-salaam',
-    title: 'Party venues in Dar es Salaam: a booking checklist',
+    title: 'House parties in Dar es Salaam: what to agree before booking',
     description: 'Compare guest limits, event permission, music rules and costs when choosing a celebration venue.',
-    category: 'Celebrations', date: '2026-11-07', region: 'Dar es Salaam', stayCategory: 'PARTY',
-    intro: 'Birthdays, send-offs, kitchen parties, graduations — a private venue makes a celebration feel personal. Start with a space listed for parties and tell the host exactly what you are planning: an overnight booking does not automatically include permission to hold an event.',
+    category: 'Celebrations', date: '2026-11-07', updated: '2026-12-10', region: 'Dar es Salaam', stayCategory: 'PARTY',
+    intro: 'A house can sleep four people and still be unsuitable for a birthday with fifteen visitors. Before you choose a place in Dar, tell the host how many people will attend, whether anyone will sleep over and when the music will stop. Get those details agreed before paying for the stay.',
     takeaways: [
       'Share your event type, guest count and hours with the host before booking.',
       'Get the guest limit, music rules and finishing time in writing.',
@@ -187,6 +249,52 @@ export const blogPosts: StayGuide[] = [
       'Confirm deposit, damage and cancellation terms.',
     ],
     sections: [
+      {
+        "title": "Two guest counts, two different questions",
+        "blocks": [
+          {
+            "p": "The guest count on an accommodation card describes the overnight stay. It does not tell you how many people may attend an event. Ask for both limits, even if the listing appears in the party category."
+          },
+          {
+            "table": {
+              "head": [
+                "Your plan",
+                "What to confirm"
+              ],
+              "rows": [
+                [
+                  "Dinner with visitors",
+                  "How many people can attend, including anyone not sleeping over?"
+                ],
+                [
+                  "Birthday with music",
+                  "Are speakers or a DJ permitted, and what is the agreed finish time?"
+                ],
+                [
+                  "Guests staying afterwards",
+                  "How many people may sleep there, and how many beds are provided?"
+                ]
+              ]
+            }
+          },
+          {
+            "p": "[Browse party venues in Dar es Salaam](/places-to-stay/dar-es-salaam/party-venues), then confirm the rules for the particular property. A category label is a starting point, not a complete event agreement."
+          }
+        ]
+      },
+      {
+        "title": "A message you can send to the host",
+        "blocks": [
+          {
+            "tip": "“Hello, I am planning a birthday on [date] from [start] to [finish]. There will be [number] people at the event and [number] staying overnight. We would like [music/catering/decorations]. Is this allowed? Please send the full charge, deposit and rules for this plan.”",
+            "title": "Replace the brackets with your details"
+          },
+          {
+            "p": "Keep the reply with your booking details. If the host only confirms the overnight stay, ask again about the event before paying."
+          }
+        ]
+      },
+
       { title: 'Confirm permission and capacity', blocks: [
         { checklist: [
           'Event type, date and hours agreed with the host',
@@ -218,8 +326,8 @@ export const blogPosts: StayGuide[] = [
     slug: 'photoshoot-locations-dar-es-salaam',
     title: 'Photoshoot locations in Dar es Salaam: how to book a space',
     description: 'Find a home, studio or outdoor space for a shoot — and agree light, time, crew size and usage rights with the host.',
-    category: 'Photoshoots', date: '2026-11-07', region: 'Dar es Salaam', stayCategory: 'PHOTOSHOOT',
-    intro: 'Fashion shoots, product content, wedding portraits, music videos — a real home or styled space often looks better than a studio backdrop. Booking one well means agreeing a few things the host will not think to mention.',
+    category: 'Photoshoots', date: '2026-11-07', updated: '2026-12-10', region: 'Dar es Salaam', stayCategory: 'PHOTOSHOOT',
+    intro: 'A living room in the listing photos may be right for your shoot, but you still need to know whether the light, access and booking hours work. Tell the host what you are photographing and how many people are coming. Ask about the exact rooms you need, not just permission to enter the property.',
     takeaways: [
       'Ask for photos of the exact rooms you plan to use, at the time of day you will shoot.',
       'Agree crew size, equipment and hours before booking.',
@@ -227,6 +335,52 @@ export const blogPosts: StayGuide[] = [
       'If the images are commercial, agree that in the chat.',
     ],
     sections: [
+      {
+        "title": "Count setup and packing time as part of the booking",
+        "blocks": [
+          {
+            "p": "For a two-hour shoot, you may need access earlier to unload, change clothes and set up lights. Send an arrival time and a time when everyone and all equipment will be out. Ask what happens if you run late."
+          },
+          {
+            "table": {
+              "head": [
+                "Send to the host",
+                "Confirm in the reply"
+              ],
+              "rows": [
+                [
+                  "Rooms or garden areas you want to use",
+                  "Those specific areas are included and available"
+                ],
+                [
+                  "Crew, models and clients combined",
+                  "The full headcount is permitted"
+                ],
+                [
+                  "Lights, stands and other equipment",
+                  "Power, floor protection and any restrictions"
+                ],
+                [
+                  "Arrival and departure times",
+                  "The complete charge, including setup and overtime"
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Check that the photos match the space today",
+        "blocks": [
+          {
+            "p": "Ask for a recent photo of the room and its furniture. For a daylight shoot, ask for one taken near your planned shooting time. A listing photo is useful for finding an option; it is not a lighting test."
+          },
+          {
+            "p": "[Browse photoshoot locations in Dar](/places-to-stay/dar-es-salaam/photoshoot-locations). If you need to film sound, ask separately about nearby traffic, other occupants and any music or building work during your slot."
+          }
+        ]
+      },
+
       { title: 'Scout the light before you book', blocks: [
         { p: 'Ask the host which rooms get morning or afternoon light, and request recent phone photos at your planned shoot time. Large windows, plain walls and outdoor greenery are worth asking about specifically.' },
       ] },
@@ -336,4 +490,12 @@ const blockText = (b: Block): string =>
 export function readingMinutes(post: StayGuide): number {
   const text = [post.intro, ...post.sections.flatMap(s => s.blocks.map(blockText)), ...post.faqs.map(f => f.a)].join(' ');
   return Math.max(2, Math.round(text.split(/\s+/).length / 200));
+}
+
+// Editorial guides link to stable destination pages; dated searches remain separate.
+export function guideLandingHref(post: StayGuide): string {
+  const regions: Record<string, string> = { 'Dar es Salaam': 'dar-es-salaam', Dodoma: 'dodoma', Arusha: 'arusha' };
+  const region = regions[post.region];
+  // Region pages also work when there is too little inventory for a category page.
+  return region ? `/places-to-stay/${region}` : '/places-to-stay';
 }

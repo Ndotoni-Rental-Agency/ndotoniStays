@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Check, ChevronDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown } from 'lucide-react';
 import { PropertyCard } from '@/components/property/PropertyCard';
 import { ArticleSections } from '@/components/blog/ArticleBody';
 import { Cover } from '@/components/blog/Cover';
 import { getBlogStays } from '@/lib/blog-stays';
 import { photography } from '../photography';
-import { blogPosts, getPostBySlug, guideSearchHref, readingMinutes } from '../posts';
+import { blogPosts, getPostBySlug, guideSearchHref, guideLandingHref, readingMinutes } from '../posts';
 
 type Props = { params: { slug: string } };
 const BASE = 'https://www.ndotonistays.com';
@@ -32,7 +32,11 @@ export default async function BlogPostPage({ params }: Props) {
   const index = blogPosts.indexOf(post);
   const photo = post.photo === undefined ? undefined : photography[post.photo];
   const url = `${BASE}/blog/${post.slug}`;
-  const related = [...blogPosts.slice(index + 1), ...blogPosts.slice(0, index)].slice(0, 3);
+  const isVenue = (category: string) => ['PARTY', 'PHOTOSHOOT', 'MEETING'].includes(category);
+  const related = blogPosts.filter(p => p.slug !== post.slug).sort((a, b) =>
+    (Number(b.region === post.region) * 2 + Number(b.stayCategory === post.stayCategory) * 3 + Number(isVenue(post.stayCategory) && isVenue(b.stayCategory)) * 2)
+    - (Number(a.region === post.region) * 2 + Number(a.stayCategory === post.stayCategory) * 3 + Number(isVenue(post.stayCategory) && isVenue(a.stayCategory)) * 2)
+  ).slice(0, 3);
   const schema = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BlogPosting', headline: post.title, description: post.description, ...(photo && { image: photo.src }), datePublished: post.date, dateModified: post.updated || post.date, inLanguage: 'en', author: { '@type': 'Organization', name: 'Ndotoni Stays', url: BASE }, publisher: { '@type': 'Organization', name: 'Ndotoni Stays', url: BASE }, mainEntityOfPage: url },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: BASE }, { '@type': 'ListItem', position: 2, name: 'Stay guides', item: `${BASE}/blog` }, { '@type': 'ListItem', position: 3, name: post.title, item: url }] },
@@ -40,15 +44,15 @@ export default async function BlogPostPage({ params }: Props) {
   ] };
   const tocLink = 'block rounded-lg px-2 py-1.5 leading-6 text-ink-700 hover:bg-brand-50 hover:text-brand-700';
 
-  return <div className="bg-ink-50 pb-20 text-ink-900">
+  return <div className="bg-white pb-20 text-ink-900">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
 
-    <header className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12 lg:px-8">
+    <header className="mx-auto max-w-6xl px-5 pt-8 sm:px-8 sm:pt-14 lg:px-8">
       <Link href="/blog" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-500 hover:text-brand-700"><ArrowLeft size={16} aria-hidden="true" /> All stay guides</Link>
-      <div className="mt-4 max-w-3xl">
+      <div className="mt-4 max-w-[800px]">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-700">{post.category} · {post.region}</p>
-        <h1 className="mt-4 text-balance text-4xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-[56px]">{post.title}</h1>
-        <p className="mt-5 text-lg leading-8 text-ink-500">{post.description}</p>
+        <h1 className="mt-4 text-balance text-[34px] font-semibold leading-[1.14] tracking-[-0.025em] sm:text-5xl lg:text-[54px]">{post.title}</h1>
+        <p className="mt-5 max-w-[65ch] text-lg leading-8 text-ink-600 sm:text-xl">{post.description}</p>
         <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-500">
           <span className="font-semibold text-ink-800">Ndotoni Stays</span><span aria-hidden="true">·</span>
           <time dateTime={post.updated || post.date}>{post.updated && post.updated !== post.date ? `Updated ${formatDate(post.updated)}` : formatDate(post.date)}</time>
@@ -61,18 +65,29 @@ export default async function BlogPostPage({ params }: Props) {
       </figure>}
     </header>
 
-    <div className="mx-auto mt-10 grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:px-8">
+    <div className="mx-auto mt-10 grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,700px)_240px] lg:gap-16 lg:px-8">
       <article lang="en" className="min-w-0 max-w-[700px]">
-        <p className="text-xl leading-9 text-ink-800">{post.intro}</p>
+        <p className="text-[19px] leading-[1.8] text-ink-900 sm:text-[21px]">{post.intro}</p>
 
-        <section aria-labelledby="at-a-glance" className="mt-8 rounded-3xl bg-white p-6 ring-1 ring-ink-100 sm:p-8">
-          <h2 id="at-a-glance" className="text-sm font-bold uppercase tracking-[0.14em] text-brand-700">At a glance</h2>
+        <section aria-labelledby="at-a-glance" className="mt-8 border-l-2 border-brand-600 bg-ink-50 p-5 sm:p-7">
+          <h2 id="at-a-glance" className="text-sm font-semibold text-brand-800">At a glance</h2>
           <ul className="mt-4 space-y-3">
-            {post.takeaways.map(t => <li key={t} className="flex gap-3 leading-7 text-ink-800"><span className="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-brand-600 text-white"><Check size={13} strokeWidth={3} aria-hidden="true" /></span>{t}</li>)}
+            {post.takeaways.map(t => <li key={t} className="flex gap-3 leading-7 text-ink-800"><span aria-hidden="true" className="mt-3 h-1 w-1 flex-none rounded-full bg-brand-600" /><span>{t}</span></li>)}
           </ul>
         </section>
 
-        <ArticleSections sections={post.sections} />
+        <details className="mt-8 border-y border-ink-200 py-3 lg:hidden">
+            <summary className="cursor-pointer py-2 text-sm font-semibold text-ink-800">In this guide</summary>
+            <nav aria-label="Article contents" className="pb-3 pt-2">
+              <ol className="space-y-1">{post.sections.map((s, i) => <li key={s.title}><a href={`#section-${i + 1}`} className="block py-2 text-sm leading-6 text-brand-800 underline decoration-brand-200 underline-offset-4">{s.title}</a></li>)}</ol>
+            </nav>
+          </details>
+
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-ink-100 pb-6 text-sm">
+            <Link href={guideLandingHref(post)} className="inline-flex min-h-11 items-center gap-2 font-semibold text-brand-800 underline underline-offset-4">Browse places in {post.region} <ArrowRight size={15} aria-hidden="true" /></Link>
+            <Link href={guideSearchHref(post)} className="inline-flex min-h-11 items-center text-ink-600 underline underline-offset-4">Check your dates</Link>
+          </div>
+          <ArticleSections sections={post.sections} />
 
         {post.faqs.length > 0 && <section aria-labelledby="faq-title" id="faq" className="scroll-mt-28 pt-14">
           <h2 id="faq-title" className="mb-5 text-2xl font-bold tracking-tight sm:text-[28px]">Common questions</h2>

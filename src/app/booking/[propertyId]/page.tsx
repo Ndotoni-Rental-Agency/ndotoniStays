@@ -138,7 +138,7 @@ export default function BookingPage() {
   const nights = calculateNights(checkIn, checkOut);
   const subtotal = property.nightlyRate * nights;
   const cleaningFee = property.cleaningFee || 0;
-  const serviceFee = SERVICE_FEE_ENABLED ? Math.round(subtotal * ((property.serviceFeePercentage || 10) / 100)) : 0;
+  const serviceFee = SERVICE_FEE_ENABLED ? Math.round(subtotal * ((property.serviceFeePercentage ?? 10) / 100)) : 0;
   const total = subtotal + cleaningFee + serviceFee;
   const depositAmount = Math.round(total * (DEPOSIT_PERCENTAGE / 100));
   const payNowAmount = paymentOption === 'full' ? total : depositAmount;

@@ -111,7 +111,7 @@ export default function TermsOfServicePage() {
                 <li>Report any issues or damages to the host and to Ndotoni promptly</li>
                 <li>Use the property only for the purpose booked (e.g. not exceeding the agreed guest count)</li>
                 <li>Leave the property in the condition you found it</li>
-                <li>Pay all amounts due, including the nightly rate, any cleaning fee, and the service fee</li>
+                <li>Pay all amounts due, including the nightly rate and any cleaning fee shown before booking</li>
               </ul>
             </section>
 
@@ -139,15 +139,10 @@ export default function TermsOfServicePage() {
 
               <h3 className="text-xl font-semibold text-ink-900 mb-3">6.1 Service Fees</h3>
               <p className="text-ink-700 mb-4">
-                Guests pay the nightly rate, any cleaning fee set by the host, and a service fee (shown
-                as a percentage of the subtotal before you confirm a booking). Ndotoni also charges hosts
-                a commission, deducted from the payout for each completed booking. The applicable guest
-                service fee and host commission rates are shown before you confirm a booking (guests) or
-                in your host dashboard (hosts); rates may vary by listing and may change at any time with
-                notice. All fees are disclosed upfront — nothing is added at check-in — and are quoted in
-                Tanzanian Shillings (TZS) unless stated otherwise. Except where required by law or
-                expressly stated in these Terms, service fees are non-refundable once a booking has been
-                confirmed.
+                Ndotoni currently charges no guest service fee on new bookings. Guests pay the nightly
+                rate and any cleaning fee set by the host, as shown before booking. Any applicable host
+                commission is disclosed in the host dashboard. Any future guest service fee will be
+                disclosed before booking. This waiver does not change charges recorded on earlier bookings.
               </p>
 
               <h3 className="text-xl font-semibold text-ink-900 mb-3">6.2 Payment Processing</h3>
@@ -478,7 +473,7 @@ export default function TermsOfServicePage() {
               <ul className="list-disc pl-6 space-y-2 text-ink-700 mb-4">
                 <li>Bookings on your listing are instant — a guest's booking is confirmed automatically, without a host approval step</li>
                 <li>You set your own nightly rate, cleaning fee, minimum stay, house rules, check-in instructions, and cancellation policy</li>
-                <li>Ndotoni earns revenue by charging guests a service fee and by deducting a commission from your payout for each completed booking; the applicable rate is shown in your host dashboard and may change at any time with notice</li>
+                <li>Ndotoni currently charges no guest service fee on new bookings. Any applicable host commission is shown in your host dashboard.</li>
                 <li>You confirm that you are the legal owner or an authorized manager of the property being listed, and that you have the legal right to offer it for short-term accommodation</li>
                 <li>You agree to keep your listing's availability, pricing, and condition accurate and up to date</li>
                 <li>You are solely responsible for complying with any local permits, licensing, or tax obligations that apply to short-term rentals in your area</li>

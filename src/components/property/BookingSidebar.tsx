@@ -349,7 +349,10 @@ export function BookingSidebar({
         </button>
 
         <a
-          href={`/enquire/${encodeURIComponent(property.propertyId)}?lang=${sw ? 'sw' : 'en'}`}
+          href={`/enquire/${encodeURIComponent(property.propertyId)}?${new URLSearchParams({
+            lang: sw ? 'sw' : 'en',
+            ...(checkIn && checkOut && { checkIn, checkOut, guests: String(guests) }),
+          })}`}
           target="_blank" rel="noopener noreferrer"
           className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50"
         >

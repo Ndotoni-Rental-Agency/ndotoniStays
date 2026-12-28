@@ -7,7 +7,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { HomeIcon } from '@heroicons/react/24/outline';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
-import { StarIcon, BoltIcon } from '@heroicons/react/24/solid';
+import { StarIcon, BoltIcon, PlayIcon } from '@heroicons/react/24/solid';
 import { formatPrice, getCdnUrl, isImageUrl } from '@/lib/utils';
 import { locationLine } from '@/lib/location/format';
 
@@ -29,6 +29,7 @@ interface ShortTermProperty {
   address?: { ward?: string | null; street?: string | null } | null;
   thumbnail: string;
   images: string[];
+  videos?: string[] | null;
   averageRating: number | null;
   ratingSummary: { averageRating: number; totalReviews: number } | null;
   maxGuests: number;
@@ -52,6 +53,8 @@ export function PropertyCard({ property, checkIn, checkOut, priority = false }: 
   // fall through to the first URL that actually looks like an image, or the placeholder.
   const firstImage = [property.thumbnail, ...(property.images || [])].find((url) => url && isImageUrl(url));
   const imageUrl = getCdnUrl(firstImage || '');
+  // Some hosts only upload a video: show its first second instead of "Photos coming soon"
+  const videoUrl = property.videos?.find(Boolean);
   const rating = property.ratingSummary?.averageRating || property.averageRating;
   const reviewCount = property.ratingSummary?.totalReviews || 0;
 
@@ -74,7 +77,17 @@ export function PropertyCard({ property, checkIn, checkOut, priority = false }: 
           blurDataURL={BLUR_PLACEHOLDER}
           priority={priority}
           loading={priority ? undefined : 'lazy'}
-        /> : <div className="flex h-full flex-col items-center justify-center gap-3 bg-ink-50 text-ink-400">
+        /> : videoUrl ? <>
+          <video
+            src={`${getCdnUrl(videoUrl)}#t=1`}
+            aria-label={property.title}
+            className="absolute inset-0 h-full w-full object-cover"
+            muted
+            playsInline
+            preload="metadata"
+          />
+          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/50 p-3"><PlayIcon className="h-6 w-6 text-white" aria-hidden="true" /></span>
+        </> : <div className="flex h-full flex-col items-center justify-center gap-3 bg-ink-50 text-ink-400">
           <HomeIcon className="h-10 w-10" strokeWidth={1} aria-hidden="true" />
           <span className="text-xs">{language === 'sw' ? 'Picha zinakuja hivi karibuni' : 'Photos coming soon'}</span>
         </div>}

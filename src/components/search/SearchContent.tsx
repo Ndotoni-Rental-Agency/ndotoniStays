@@ -30,6 +30,7 @@ interface ShortTermProperty {
   address?: { ward?: string | null; street?: string | null } | null;
   thumbnail: string;
   images: string[];
+  videos?: string[] | null;
   averageRating: number | null;
   ratingSummary: { averageRating: number; totalReviews: number } | null;
   maxGuests: number;

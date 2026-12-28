@@ -7,7 +7,7 @@ export const QUERY = `query HomeStays($input: ShortTermSearchInput!) {
   searchShortTermProperties(input: $input) {
     properties {
       propertyId title verified nightlyRate currency propertyType region district
-      address { ward street } thumbnail images averageRating
+      address { ward street } thumbnail images videos averageRating
       ratingSummary { averageRating totalReviews } maxGuests bedrooms bathrooms instantBookEnabled stayCategories
     }
   }

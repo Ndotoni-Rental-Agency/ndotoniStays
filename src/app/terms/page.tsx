@@ -47,7 +47,7 @@ export default function TermsOfServicePage() {
               </p>
               <ul className="list-disc pl-6 space-y-2 text-ink-700">
                 <li>Listing and search for nightly stays, party venues, photoshoot locations, and event spaces</li>
-                <li>Instant booking — confirmed immediately, without waiting for host approval</li>
+                <li>Instant booking on selected stays — confirmed without waiting for host approval</li>
                 <li>Messaging and WhatsApp-based communication between hosts and guests</li>
                 <li>Booking and payment processing services</li>
                 <li>Check-in instructions, house rules, and property management tools for hosts</li>

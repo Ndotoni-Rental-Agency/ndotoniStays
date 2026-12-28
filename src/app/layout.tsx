@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.ndotonistays.com'),
   title: 'ndotoni Stays – Short-Term Rentals in Tanzania',
   description:
-    'Book nightly stays, party venues, photoshoot locations, and event spaces across Tanzania. Instant booking, flexible cancellation.',
+    'Book nightly stays, party venues, photoshoot locations, and event spaces across Tanzania. Instant booking on selected stays.',
   keywords: [
     'short-term rentals Tanzania',
     'nightly stays Dar es Salaam',

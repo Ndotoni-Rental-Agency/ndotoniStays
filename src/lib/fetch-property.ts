@@ -1,6 +1,7 @@
 import 'server-only';
 import { cache } from 'react';
 import type { ShortTermProperty } from '@/API';
+import { removeContactNumbers } from '@/lib/contact-details';
 
 export type PropertySEOData = ShortTermProperty & { groupId?: string | null; isPrimaryUnit?: boolean | null; unitLabel?: string | null };
 
@@ -126,5 +127,7 @@ export const fetchPropertyForSEO = cache(async (propertyId: string): Promise<Pro
   }
   const property: PropertySEOData | null = result.data.getShortTermProperty;
   if (!property || property.status === 'DRAFT' || property.status === 'DELETED') return null;
-  return property;
+  return property.description
+    ? { ...property, description: removeContactNumbers(property.description) }
+    : property;
 });

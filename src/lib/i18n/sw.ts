@@ -62,8 +62,8 @@ export const sw: Record<string, string> = {
 
   // Trust Section
   'trust.title': 'Kwa nini watu wanatuchagua',
-  'trust.instant.title': 'Booking za Papo Hapo',
-  'trust.instant.desc': 'Hakuna kusubiri idhini ya mwenyeji. Book na uthibitishwe mara moja.',
+  'trust.instant.title': 'Booking ya Papo Hapo kwa Baadhi ya Nyumba',
+  'trust.instant.desc': 'Tafuta alama ya Book Papo Hapo ili ku-book mara moja. Kwa nyumba nyingine, mwenyeji anathibitisha tarehe zako kabla hujalipa.',
   'trust.verified.title': 'Maeneo Yaliyothibitishwa',
   'trust.verified.desc': 'Kila sehemu inakaguliwa. Picha halisi, maelezo sahihi.',
   'trust.whatsapp.title': 'Msaada wa WhatsApp',
@@ -74,11 +74,11 @@ export const sw: Record<string, string> = {
   // How It Works
   'howItWorks.label': 'Rahisi kama 1-2-3',
   'howItWorks.title': 'Jinsi inavyofanya kazi',
-  'howItWorks.subtitle': 'Hakuna kupiga simu. Hakuna kubishana. Book kirahisi',
+  'howItWorks.subtitle': 'Chagua tarehe, tuma ombi, kisha lipa nafasi yako ikithibitishwa.',
   'howItWorks.step1.title': 'Chagua tarehe zako',
   'howItWorks.step1.desc': 'Chagua unahitaji nafasi lini na watu wangapi wanakuja.',
-  'howItWorks.step2.title': 'Book ndani ya sekunde',
-  'howItWorks.step2.desc': 'Hakuna kusubiri idhini. Uthibitisho wa papo hapo kwenye simu yako.',
+  'howItWorks.step2.title': 'Book au tuma ombi',
+  'howItWorks.step2.desc': 'Nyumba za Book Papo Hapo unaweza kulipia mara moja. Kwa nyumba nyingine, tutakutumia ujumbe mwenyeji akijibu.',
   'howItWorks.step3.title': 'Fika na ufurahie',
   'howItWorks.step3.desc': 'Pata maelekezo ya kuingia kwenye WhatsApp. Funguo mkononi, bila usumbufu.',
 

@@ -22,7 +22,7 @@ export default function AboutPage() {
         </h1>
         <p className="text-lg text-ink-600 max-w-2xl mx-auto">
           We&apos;re building the booking platform East Africa deserves — local
-          payments, verified stays, and instant booking.
+          payments, verified stays, and instant booking on selected stays.
         </p>
       </section>
 
@@ -85,8 +85,8 @@ export default function AboutPage() {
           <li className="flex items-start gap-3">
             <Zap className="w-5 h-5 text-ink-600 mt-0.5 shrink-0" />
             <div>
-              <p className="font-medium text-ink-900">Instant Booking</p>
-              <p className="text-ink-600 text-sm">No waiting for host approval. Book and get confirmed immediately.</p>
+              <p className="font-medium text-ink-900">Instant Booking on Selected Stays</p>
+              <p className="text-ink-600 text-sm">Look for the Instant Book label to reserve right away. For other stays, the host confirms your dates before you pay.</p>
             </div>
           </li>
           <li className="flex items-start gap-3">

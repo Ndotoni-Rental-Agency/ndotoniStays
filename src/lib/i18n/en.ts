@@ -62,8 +62,8 @@ export const en: Record<string, string> = {
 
   // Trust Section
   'trust.title': 'Why people choose us',
-  'trust.instant.title': 'Instant Booking',
-  'trust.instant.desc': 'No waiting for host approval. Book and get confirmed immediately.',
+  'trust.instant.title': 'Instant Booking on Selected Stays',
+  'trust.instant.desc': 'Look for the Instant Book label to reserve right away. For other stays, the host confirms your dates before you pay.',
   'trust.verified.title': 'Verified Places',
   'trust.verified.desc': 'Every listing is reviewed. Real photos, accurate descriptions.',
   'trust.whatsapp.title': 'WhatsApp Support',
@@ -74,11 +74,11 @@ export const en: Record<string, string> = {
   // How It Works
   'howItWorks.label': 'Simple as 1-2-3',
   'howItWorks.title': 'How it works',
-  'howItWorks.subtitle': 'No phone calls. No back and forth. Just book.',
+  'howItWorks.subtitle': 'Choose your dates, send your request, and pay once your stay is confirmed.',
   'howItWorks.step1.title': 'Pick your dates',
   'howItWorks.step1.desc': 'Choose when you need the space and how many people are coming.',
-  'howItWorks.step2.title': 'Book in seconds',
-  'howItWorks.step2.desc': 'No waiting for approvals. Instant confirmation straight to your phone.',
+  'howItWorks.step2.title': 'Book or send a request',
+  'howItWorks.step2.desc': 'Instant Book stays are ready to reserve and pay. For other stays, we message you when the host replies.',
   'howItWorks.step3.title': 'Show up & enjoy',
   'howItWorks.step3.desc': 'Get check-in directions on WhatsApp. Keys in hand, no hassle.',
 

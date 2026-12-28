@@ -10,6 +10,7 @@ import { ShortTermProperty } from '@/API';
 import { useChatNavigation } from '@/hooks/useChatNavigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { locationLine } from '@/lib/location/format';
+import { removeContactNumbers } from '@/lib/contact-details';
 import { ShareStayButton } from '@/components/refer/ShareStayButton';
 
 interface Props {
@@ -31,6 +32,8 @@ export function PropertyInfo({ property }: Props) {
   const hostName = property.host
     ? capitalize(`${property.host.firstName} ${property.host.lastName}`)
     : 'Host';
+
+  const description = removeContactNumbers(property.description || '');
 
   const isOwnProperty = user?.userId === property.hostId;
 
@@ -113,11 +116,11 @@ export function PropertyInfo({ property }: Props) {
       </div>
 
       {/* Description */}
-      {property.description && (
+      {description && (
         <div>
           <h2 className="text-lg font-semibold text-ink-900 mb-2">{copy("About this place")}</h2>
           <p className="text-ink-600 text-sm leading-relaxed whitespace-pre-line">
-            {property.description}
+            {description}
           </p>
         </div>
       )}

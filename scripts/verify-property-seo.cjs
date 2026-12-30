@@ -20,6 +20,7 @@ function load(relative, dependencies = {}) {
       if (name === 'server-only') return {};
       if (name === 'react') return { cache: fn => fn };
       if (name in dependencies) return dependencies[name];
+      if (name === '@/lib/contact-details') return load('src/lib/contact-details.ts');
       throw new Error(`Unexpected runtime import: ${name}`);
     },
     process: { env: { NEXT_PUBLIC_GRAPHQL_ENDPOINT: 'https://fixture.invalid/graphql', NEXT_PUBLIC_API_KEY: 'fixture' } },

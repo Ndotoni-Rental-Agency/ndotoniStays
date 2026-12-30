@@ -12,6 +12,10 @@ export interface PropertyFormData {
   nightlyRate: string;
   currency: string;
   cleaningFee: string;
+  /** Empty when the host does not take month-long guests. */
+  monthlyRate?: string;
+  /** Empty until the host says. */
+  monthlyBillsIncluded?: '' | 'yes' | 'no';
   maxGuests: string;
   bedrooms: string;
   bathrooms: string;

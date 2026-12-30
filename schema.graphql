@@ -1165,6 +1165,8 @@ type ShortTermProperty @aws_api_key @aws_cognito_user_pools {
   title: String! @aws_api_key @aws_cognito_user_pools @aws_iam
   updatedAt: AWSDateTime! @aws_api_key @aws_cognito_user_pools @aws_iam
   videos: [String!] @aws_api_key @aws_cognito_user_pools @aws_iam
+  monthlyRate: Float
+  monthlyBillsIncluded: Boolean
 }
 
 type ShortTermPropertyCard @aws_api_key @aws_cognito_user_pools {
@@ -2031,6 +2033,8 @@ input UpdateShortTermPropertyInput {
   thumbnail: String
   title: String
   videos: [String!]
+  monthlyRate: Float
+  monthlyBillsIncluded: Boolean
 }
 
 input UpdateUserInput {

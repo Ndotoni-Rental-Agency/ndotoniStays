@@ -68,6 +68,8 @@ const withSaved = (options: string[], value: string) =>
   value && !options.some((o) => slug(o) === slug(value)) ? [value, ...options] : options;
 
 export function HostDetailsTab({ form, onUpdate, onToggleAmenity, onSave, saving }: Props) {
+  // A starting point only: the host decides the price.
+  const monthlySuggestion = Math.round((parseFloat(form.nightlyRate) || 0) * 20);
   const [locations, setLocations] = useState<LocationData | null>(null);
   useEffect(() => {
     fetchLocations().then(setLocations).catch(() => setLocations(null));
@@ -451,6 +453,54 @@ export function HostDetailsTab({ form, onUpdate, onToggleAmenity, onSave, saving
               />
             </div>
           </div>
+        </div>
+        <div className="mt-5 space-y-3 border-t border-ink-100 pt-5 sm:grid sm:grid-cols-2 sm:gap-4 sm:space-y-0">
+          <div>
+            <label htmlFor="monthly-rate" className="block text-sm font-medium text-ink-700 mb-1.5">Price for one month / Bei ya mwezi mmoja</label>
+            <div className="relative">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-400 text-sm">
+                {form.currency === 'TZS' ? 'TZS' : '$'}
+              </span>
+              <input
+                id="monthly-rate"
+                type="number"
+                value={form.monthlyRate || ''}
+                onChange={(e) => onUpdate('monthlyRate', e.target.value)}
+                className="input pl-12 text-base"
+                min="0"
+                inputMode="numeric"
+                aria-describedby="monthly-rate-help"
+              />
+            </div>
+            {monthlySuggestion > 0 && Number(form.monthlyRate) !== monthlySuggestion && (
+              <button
+                type="button"
+                onClick={() => onUpdate('monthlyRate', String(monthlySuggestion))}
+                className="mt-1.5 min-h-11 text-left text-sm font-medium text-brand-600 hover:text-brand-700"
+              >
+                Use {form.currency} {monthlySuggestion.toLocaleString()} (20 nights)
+              </button>
+            )}
+            <p id="monthly-rate-help" className="mt-1 text-xs text-ink-500">
+              Fill this in to also list your place on ndotoni.com for month-long guests. Leave it empty if you only take short stays.
+              <span className="mt-1 block">Jaza hapa ili nyumba yako ionekane pia ndotoni.com kwa wageni wa mwezi. Acha wazi kama unapokea wageni wa siku chache tu.</span>
+            </p>
+          </div>
+          {Number(form.monthlyRate) > 0 && (
+            <div>
+              <label htmlFor="monthly-bills" className="block text-sm font-medium text-ink-700 mb-1.5">Electricity, water and internet / Umeme, maji na intaneti</label>
+              <select
+                id="monthly-bills"
+                value={form.monthlyBillsIncluded || ''}
+                onChange={(e) => onUpdate('monthlyBillsIncluded', e.target.value)}
+                className="input w-full text-base"
+              >
+                <option value="">Not answered / Bado</option>
+                <option value="yes">Included / Zimejumuishwa</option>
+                <option value="no">Guest pays separately / Mgeni analipa mwenyewe</option>
+              </select>
+            </div>
+          )}
         </div>
       </section>
 

@@ -1857,6 +1857,8 @@ export const getShortTermProperty = /* GraphQL */ `query GetShortTermProperty($p
     maxInfants
     maximumStay
     minimumStay
+    monthlyBillsIncluded
+    monthlyRate
     nightlyRate
     propertyId
     propertyType

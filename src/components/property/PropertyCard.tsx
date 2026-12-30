@@ -8,7 +8,8 @@ import { HomeIcon } from '@heroicons/react/24/outline';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Image from 'next/image';
 import { StarIcon, BoltIcon, PlayIcon } from '@heroicons/react/24/solid';
-import { formatPrice, getCdnUrl, isImageUrl } from '@/lib/utils';
+import { getCdnUrl, isImageUrl } from '@/lib/utils';
+import { GuestPrice, ListedPrice } from '@/components/property/GuestPrice';
 import { locationLine } from '@/lib/location/format';
 
 // Tiny 1x1 SVG shimmer placeholder encoded as base64
@@ -113,7 +114,7 @@ export function PropertyCard({ property, checkIn, checkOut, priority = false }: 
           {property.bedrooms != null && property.bedrooms > 0 && <> · {property.bedrooms} {sw ? 'vyumba' : property.bedrooms === 1 ? 'bedroom' : 'bedrooms'}</>}
         </p>
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-ink-100 pt-4">
-          <p className="flex flex-wrap items-baseline gap-x-1.5"><span className="text-xl font-bold tracking-tight tabular-nums text-ink-900">{formatPrice(property.nightlyRate, property.currency)}</span><span className="text-sm text-ink-500">/ {sw ? 'usiku' : 'night'}</span></p>
+          <p className="flex flex-wrap items-baseline gap-x-1.5"><span className="text-xl font-bold tracking-tight tabular-nums text-ink-900"><GuestPrice amount={property.nightlyRate} currency={property.currency} /></span><span className="text-sm text-ink-500">/ {sw ? 'usiku' : 'night'}</span><ListedPrice amount={property.nightlyRate} currency={property.currency} className="basis-full text-xs text-ink-500" /></p>
           <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 text-brand-700 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none" />
         </div>
       </div>

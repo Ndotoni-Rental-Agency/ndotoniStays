@@ -14,15 +14,14 @@ const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
 
 interface StripePaymentFormProps {
   bookingId: string;
-  amount: number;
-  currency: string;
   onSuccess: () => void;
   onError: (message: string) => void;
 }
 
-export function StripePaymentForm({ bookingId, amount, currency, onSuccess, onError }: StripePaymentFormProps) {
+export function StripePaymentForm({ bookingId, onSuccess, onError }: StripePaymentFormProps) {
   const { copy, sw } = useStayCopy();
   const [clientSecret, setClientSecret] = useState<string | null>(null);
+  const [charge, setCharge] = useState({ amount: 0, currency: 'USD' });
   const [loading, setLoading] = useState(true);
   const { isAuthenticated } = useAuth();
 
@@ -40,6 +39,7 @@ export function StripePaymentForm({ bookingId, amount, currency, onSuccess, onEr
         );
 
         setClientSecret(data.createStripePaymentIntent.clientSecret);
+        setCharge(data.createStripePaymentIntent);
       } catch (err: any) {
         onError(err?.errors?.[0]?.message || err?.message || 'Failed to initialize card payment');
       } finally {
@@ -134,19 +134,17 @@ export function StripePaymentForm({ bookingId, amount, currency, onSuccess, onEr
         },
       }}
     >
-      <CheckoutForm amount={amount} currency={currency} onSuccess={onSuccess} onError={onError} />
+      <CheckoutForm charge={charge} onSuccess={onSuccess} onError={onError} />
     </Elements>
   );
 }
 
 function CheckoutForm({
-  amount,
-  currency,
+  charge,
   onSuccess,
   onError,
 }: {
-  amount: number;
-  currency: string;
+  charge: { amount: number; currency: string };
   onSuccess: () => void;
   onError: (message: string) => void;
 }) {
@@ -177,10 +175,10 @@ function CheckoutForm({
     }
   }
 
-  const formattedAmount = new Intl.NumberFormat('en-US', {
-    style: 'decimal',
-    minimumFractionDigits: 0,
-  }).format(amount);
+  // What the card is charged, as the payment provider holds it (dollars are in cents).
+  const formattedAmount = charge.currency.toUpperCase() === 'USD'
+    ? `$${(charge.amount / 100).toFixed(2)}`
+    : `${charge.currency} ${charge.amount.toLocaleString('en-US')}`;
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
@@ -204,7 +202,7 @@ function CheckoutForm({
             {copy("Processing...")}
           </span>
         ) : (
-          `Pay ${currency} ${formattedAmount}`
+          `Pay ${formattedAmount}`
         )}
       </button>
     </form>

@@ -226,8 +226,6 @@ export function PaymentFlow({
     <div className="space-y-5">
       <StripePaymentForm
         bookingId={bookingId}
-        amount={amount}
-        currency={currency}
         onSuccess={onSuccess}
         onError={onError}
       />

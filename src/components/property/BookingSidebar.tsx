@@ -7,6 +7,9 @@ import { useRouter } from "next/navigation";
 import { WhatsAppIcon } from '@/components/refer/WhatsAppIcon';
 import { BoltIcon } from "@heroicons/react/24/solid";
 import { formatPrice, calculateNights, findAvailableRanges } from "@/lib/utils";
+import { inShillings } from '@/lib/dailyRates';
+import { useRates } from '@/contexts/RatesContext';
+import { GuestPrice, ListedPrice } from '@/components/property/GuestPrice';
 import { GraphQLClient } from "@/lib/graphql-client";
 import { calculateBookingPrice, getBlockedDates, checkAvailability } from "@/graphql/queries";
 import { useAuth } from "@/contexts/AuthContext";
@@ -28,6 +31,8 @@ interface PriceBreakdown {
   serviceFee: number;
   total: number;
   currency: string;
+  exchangeRate?: number | null;
+  totalTZS?: number | null;
 }
 
 export function BookingSidebar({
@@ -44,7 +49,9 @@ export function BookingSidebar({
   const [checkIn, setCheckIn] = useState(initialCheckIn);
   const [checkOut, setCheckOut] = useState(initialCheckOut);
   const [guests, setGuests] = useState(1);
-  const [pricing, setPricing] = useState<PriceBreakdown | null>(null);
+  const [listedPricing, setPricing] = useState<PriceBreakdown | null>(null);
+  const rates = useRates();
+  const pricing = listedPricing && inShillings(listedPricing, rates);
   const [loadingPrice, setLoadingPrice] = useState(false);
   const [bookingInProgress, setBookingInProgress] = useState(false);
   const [blockedDates, setBlockedDates] = useState<Set<string>>(new Set());
@@ -238,11 +245,12 @@ export function BookingSidebar({
     <div className="sticky top-24">
       <div className="rounded-2xl border border-ink-200 shadow-lg p-6">
         {/* Price header */}
-        <div className="flex items-baseline gap-1 mb-6">
+        <div className="flex flex-wrap items-baseline gap-x-1 mb-6">
           <span className="text-2xl font-bold text-ink-900">
-            {formatPrice(property.nightlyRate, property.currency)}
+            <GuestPrice amount={property.nightlyRate} currency={property.currency} />
           </span>
           <span className="text-ink-500 text-sm">/ {copy("night")}</span>
+          <ListedPrice amount={property.nightlyRate} currency={property.currency} className="basis-full text-sm text-ink-500" />
         </div>
 
         {/* Date & guest inputs */}
@@ -326,6 +334,7 @@ export function BookingSidebar({
               <span>{copy("Total")}</span>
               <span>{formatPrice(pricing.total, pricing.currency)}</span>
             </div>
+            {listedPricing && <div className="text-right"><ListedPrice amount={listedPricing.total} currency={listedPricing.currency} /></div>}
           </div>
         )}
 

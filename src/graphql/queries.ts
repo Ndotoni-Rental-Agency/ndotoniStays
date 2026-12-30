@@ -26,6 +26,7 @@ export const calculateBookingPrice = /* GraphQL */ `query CalculateBookingPrice(
   ) {
     cleaningFee
     currency
+    exchangeRate
     nightlyRate
     numberOfNights
     refundAmount
@@ -34,6 +35,7 @@ export const calculateBookingPrice = /* GraphQL */ `query CalculateBookingPrice(
     subtotal
     taxes
     total
+    totalTZS
     __typename
   }
 }
@@ -349,6 +351,7 @@ export const getBooking = /* GraphQL */ `query GetBooking($bookingId: ID!) {
     pricing {
       cleaningFee
       currency
+      exchangeRate
       nightlyRate
       numberOfNights
       refundAmount
@@ -357,6 +360,7 @@ export const getBooking = /* GraphQL */ `query GetBooking($bookingId: ID!) {
       subtotal
       taxes
       total
+      totalTZS
       __typename
     }
     property {
@@ -3380,6 +3384,7 @@ export const listMyBookings = /* GraphQL */ `query ListMyBookings($limit: Int, $
       pricing {
         cleaningFee
         currency
+        exchangeRate
         nightlyRate
         numberOfNights
         refundAmount
@@ -3388,6 +3393,7 @@ export const listMyBookings = /* GraphQL */ `query ListMyBookings($limit: Int, $
         subtotal
         taxes
         total
+        totalTZS
         __typename
       }
       property {
@@ -3805,6 +3811,7 @@ export const listPropertyBookings = /* GraphQL */ `query ListPropertyBookings(
       pricing {
         cleaningFee
         currency
+        exchangeRate
         nightlyRate
         numberOfNights
         refundAmount
@@ -3813,6 +3820,7 @@ export const listPropertyBookings = /* GraphQL */ `query ListPropertyBookings(
         subtotal
         taxes
         total
+        totalTZS
         __typename
       }
       property {

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BASE_PATH, MIN_LISTINGS_TO_INDEX, REGIONS, fetchRegionStays, formatNightly, pageUrl, priceStats } from '@/lib/seo/stayPages';
+import { getDailyRates } from '@/lib/dailyRates';
 
 export const revalidate = 3600;
 
@@ -19,7 +20,7 @@ export default async function PlacesToStayHub() {
   const regions = await Promise.all(
     REGIONS.map(async (region) => {
       const stays = await fetchRegionStays(region.name);
-      return { region, count: stays.length, stats: priceStats(stays) };
+      return { region, count: stays.length, stats: priceStats(stays, await getDailyRates()) };
     }),
   );
   // Only link regions that have enough listings to be indexable pages.

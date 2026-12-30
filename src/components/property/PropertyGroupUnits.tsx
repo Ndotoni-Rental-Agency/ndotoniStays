@@ -1,5 +1,6 @@
 'use client';
 
+import { GuestPrice } from '@/components/property/GuestPrice';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { HomeModernIcon } from '@heroicons/react/24/outline';
@@ -70,7 +71,7 @@ export function PropertyGroupUnits({ groupId, currentPropertyId }: Props) {
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-ink-900 truncate">{unit.unitLabel || unit.title}</p>
                 <p className="text-xs text-ink-500 mt-0.5">
-                  {unit.currency} {unit.nightlyRate?.toLocaleString()}/night
+                  <GuestPrice amount={unit.nightlyRate} currency={unit.currency} />/night
                   {unit.maxGuests ? ` · ${unit.maxGuests} guests` : ''}
                 </p>
                 {isCurrent && (

@@ -289,6 +289,7 @@ export const approveBooking = /* GraphQL */ `mutation ApproveBooking($bookingId:
     pricing {
       cleaningFee
       currency
+      exchangeRate
       nightlyRate
       numberOfNights
       refundAmount
@@ -297,6 +298,7 @@ export const approveBooking = /* GraphQL */ `mutation ApproveBooking($bookingId:
       subtotal
       taxes
       total
+      totalTZS
       __typename
     }
     property {
@@ -571,6 +573,7 @@ export const cancelBooking = /* GraphQL */ `mutation CancelBooking($bookingId: I
       pricing {
         cleaningFee
         currency
+        exchangeRate
         nightlyRate
         numberOfNights
         refundAmount
@@ -579,6 +582,7 @@ export const cancelBooking = /* GraphQL */ `mutation CancelBooking($bookingId: I
         subtotal
         taxes
         total
+        totalTZS
         __typename
       }
       property {
@@ -758,6 +762,7 @@ export const createBooking = /* GraphQL */ `mutation CreateBooking($input: Creat
       pricing {
         cleaningFee
         currency
+        exchangeRate
         nightlyRate
         numberOfNights
         refundAmount
@@ -766,6 +771,7 @@ export const createBooking = /* GraphQL */ `mutation CreateBooking($input: Creat
         subtotal
         taxes
         total
+        totalTZS
         __typename
       }
       property {
@@ -1238,6 +1244,7 @@ export const declineBooking = /* GraphQL */ `mutation DeclineBooking($bookingId:
     pricing {
       cleaningFee
       currency
+      exchangeRate
       nightlyRate
       numberOfNights
       refundAmount
@@ -1246,6 +1253,7 @@ export const declineBooking = /* GraphQL */ `mutation DeclineBooking($bookingId:
       subtotal
       taxes
       total
+      totalTZS
       __typename
     }
     property {

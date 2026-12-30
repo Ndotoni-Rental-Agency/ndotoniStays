@@ -11,6 +11,9 @@ import { getShortTermProperty, getPayment } from '@/graphql/queries';
 import { createBooking, initiatePayment } from '@/graphql/mutations';
 import { useAuth } from '@/contexts/AuthContext';
 import { formatPrice, calculateNights, getCdnUrl } from '@/lib/utils';
+import { inShillings } from '@/lib/dailyRates';
+import { useRates } from '@/contexts/RatesContext';
+import { ListedPrice } from '@/components/property/GuestPrice';
 import { CheckCircleIcon, ExclamationCircleIcon } from '@heroicons/react/24/outline';
 import { BoltIcon, SparklesIcon } from '@heroicons/react/24/solid';
 import { AuthModal } from '@/components/auth/AuthModal';
@@ -33,6 +36,7 @@ export default function BookingPage() {
   const params = useParams();
   const searchParams = useSearchParams();
   const { copy, sw } = useStayCopy();
+  const rates = useRates();
   const router = useRouter();
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
 
@@ -136,10 +140,16 @@ export default function BookingPage() {
   }
 
   const nights = calculateNights(checkIn, checkOut);
-  const subtotal = property.nightlyRate * nights;
-  const cleaningFee = property.cleaningFee || 0;
-  const serviceFee = SERVICE_FEE_ENABLED ? Math.round(subtotal * ((property.serviceFeePercentage ?? 10) / 100)) : 0;
-  const total = subtotal + cleaningFee + serviceFee;
+  const listedSubtotal = property.nightlyRate * nights;
+  const listedServiceFee = SERVICE_FEE_ENABLED ? Math.round(listedSubtotal * ((property.serviceFeePercentage ?? 10) / 100)) : 0;
+  const listedTotal = listedSubtotal + (property.cleaningFee || 0) + listedServiceFee;
+  // Once booked, the total saved on the booking is the one that is charged.
+  const { nightlyRate, subtotal, cleaningFee, serviceFee, total, currency } = inShillings({
+    nightlyRate: property.nightlyRate, numberOfNights: nights, subtotal: listedSubtotal,
+    cleaningFee: property.cleaningFee || 0, serviceFee: listedServiceFee, total: listedTotal,
+    currency: property.currency,
+    exchangeRate: bookingData?.pricing?.exchangeRate, totalTZS: bookingData?.pricing?.totalTZS,
+  }, rates);
   const depositAmount = Math.round(total * (DEPOSIT_PERCENTAGE / 100));
   const payNowAmount = paymentOption === 'full' ? total : depositAmount;
   const balanceDue = paymentOption === 'deposit' ? total - depositAmount : 0;
@@ -311,7 +321,7 @@ export default function BookingPage() {
         </p>
         {paymentOption === 'deposit' && (
           <p className="text-sm text-amber-600 bg-amber-50 rounded-xl px-4 py-2 mb-6">
-            Deposit of {formatPrice(depositAmount, property.currency)} paid. Balance of {formatPrice(balanceDue, property.currency)} due at check-in.
+            Deposit of {formatPrice(depositAmount, currency)} paid. Balance of {formatPrice(balanceDue, currency)} due at check-in.
           </p>
         )}
         <p className="text-sm text-ink-400 mb-8">
@@ -401,25 +411,26 @@ export default function BookingPage() {
 
             <div className="border-t border-ink-100 pt-3 space-y-2 text-sm">
               <div className="flex justify-between text-ink-600">
-                <span>{formatPrice(property.nightlyRate, property.currency)} × {nights} {copy("nights")}</span>
-                <span>{formatPrice(subtotal, property.currency)}</span>
+                <span>{formatPrice(nightlyRate, currency)} × {nights} {copy("nights")}</span>
+                <span>{formatPrice(subtotal, currency)}</span>
               </div>
               {cleaningFee > 0 && (
                 <div className="flex justify-between text-ink-600">
                   <span>{copy("Cleaning fee")}</span>
-                  <span>{formatPrice(cleaningFee, property.currency)}</span>
+                  <span>{formatPrice(cleaningFee, currency)}</span>
                 </div>
               )}
               {serviceFee > 0 && (
                 <div className="flex justify-between text-ink-600">
                   <span>{copy("Service fee")}</span>
-                  <span>{formatPrice(serviceFee, property.currency)}</span>
+                  <span>{formatPrice(serviceFee, currency)}</span>
                 </div>
               )}
               <div className="flex justify-between font-semibold text-ink-900 pt-2 border-t border-ink-100">
                 <span>{copy("Total")}</span>
-                <span>{formatPrice(total, property.currency)}</span>
+                <span>{formatPrice(total, currency)}</span>
               </div>
+              <div className="text-right"><ListedPrice amount={listedTotal} currency={property.currency} /></div>
             </div>
           </div>
 
@@ -427,14 +438,14 @@ export default function BookingPage() {
           {bookingData?.status === 'CONFIRMED' && bookingId && (
             <div className="mt-2">
               <div className="text-center mb-6">
-                <p className="text-2xl font-bold text-ink-900">{formatPrice(total, property.currency)}</p>
+                <p className="text-2xl font-bold text-ink-900">{formatPrice(total, currency)}</p>
                 <p className="text-xs text-ink-500 mt-1">{copy("Pay now to secure your dates")}</p>
               </div>
 
               <PaymentFlow
                 bookingId={bookingId}
                 amount={total}
-                currency={property.currency}
+                currency={currency}
                 manualPaymentOptions={resolveGuestManualPaymentOptions(
                   bookingData?.guestManualPaymentOptions,
                   bookingId,
@@ -518,25 +529,26 @@ export default function BookingPage() {
           <h3 className="font-semibold text-ink-900 mb-3">{copy("Price breakdown")}</h3>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between text-ink-600">
-              <span>{formatPrice(property.nightlyRate, property.currency)} × {nights} {copy("nights")}</span>
-              <span>{formatPrice(subtotal, property.currency)}</span>
+              <span>{formatPrice(nightlyRate, currency)} × {nights} {copy("nights")}</span>
+              <span>{formatPrice(subtotal, currency)}</span>
             </div>
             {cleaningFee > 0 && (
               <div className="flex justify-between text-ink-600">
                 <span>{copy("Cleaning fee")}</span>
-                <span>{formatPrice(cleaningFee, property.currency)}</span>
+                <span>{formatPrice(cleaningFee, currency)}</span>
               </div>
             )}
             {serviceFee > 0 && (
               <div className="flex justify-between text-ink-600">
                 <span>{copy("Service fee")}</span>
-                <span>{formatPrice(serviceFee, property.currency)}</span>
+                <span>{formatPrice(serviceFee, currency)}</span>
               </div>
             )}
             <div className="flex justify-between font-semibold text-ink-900 pt-2 border-t border-ink-100">
               <span>{copy("Total")}</span>
-              <span>{formatPrice(total, property.currency)}</span>
+              <span>{formatPrice(total, currency)}</span>
             </div>
+            <div className="text-right"><ListedPrice amount={listedTotal} currency={property.currency} /></div>
           </div>
         </div>
 

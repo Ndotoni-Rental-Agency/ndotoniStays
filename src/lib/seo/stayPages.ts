@@ -1,3 +1,4 @@
+import { toShillings, type Rates } from '@/lib/dailyRates';
 import 'server-only';
 import { cache } from 'react';
 import { prepareStays, type Property } from '@/lib/home-stays';
@@ -312,7 +313,11 @@ export interface PriceStats {
   count: number;
 }
 
-export function priceStats(stays: Property[]): PriceStats {
+export function priceStats(listed: Property[], rates: Rates | null = null): PriceStats {
+  const stays = listed.map((p) => {
+    const shillings = toShillings(Number(p.nightlyRate), p.currency, rates);
+    return shillings === null ? p : { ...p, nightlyRate: shillings, currency: 'TZS' };
+  });
   for (const currency of ['TZS', 'USD'] as const) {
     const rates = stays
       .filter((p) => (p.currency || 'TZS').toUpperCase() === currency && Number(p.nightlyRate) > 0)

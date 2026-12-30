@@ -12,6 +12,7 @@ import {
   pageUrl,
   priceStats,
 } from '@/lib/seo/stayPages';
+import { getDailyRates } from '@/lib/dailyRates';
 
 interface Props {
   params: { region: string };
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!region) return { title: 'Page not found – ndotoni Stays', robots: { index: false } };
 
   const stays = await fetchRegionStays(region.name);
-  const stats = priceStats(stays);
+  const stats = priceStats(stays, await getDailyRates());
   const price = stats.currency && stats.min ? ` from ${formatNightly(stats.min, stats.currency)}/night` : '';
   const title = `Places to Stay in ${region.name}${price} | ndotoni Stays`;
   const description = `${stays.length} places to stay in ${region.name}, Tanzania${price}: apartments, houses, party venues and more. ${region.intro}`.slice(0, 300);

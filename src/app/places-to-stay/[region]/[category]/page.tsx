@@ -12,6 +12,7 @@ import {
   pageUrl,
   priceStats,
 } from '@/lib/seo/stayPages';
+import { getDailyRates } from '@/lib/dailyRates';
 
 interface Props {
   params: { region: string; category: string };
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!data) return { title: 'Page not found – ndotoni Stays', robots: { index: false } };
 
   const { region, category, stays } = data;
-  const stats = priceStats(stays);
+  const stats = priceStats(stays, await getDailyRates());
   const price = stats.currency && stats.min ? ` from ${formatNightly(stats.min, stats.currency)}/night` : '';
   const title = `${category.label} in ${region.name}${price} | ndotoni Stays`;
   const description = `${stays.length} ${category.noun} in ${region.name}, Tanzania${price}. ${category.intro}`.slice(0, 300);

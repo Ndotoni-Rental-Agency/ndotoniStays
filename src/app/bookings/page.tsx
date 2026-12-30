@@ -32,6 +32,9 @@ import { cn } from '@/lib/utils';
 import toast from 'react-hot-toast';
 import { AuthModal } from '@/components/auth/AuthModal';
 import { ReviewModal, ReviewFormData } from '@/components/booking/ReviewModal';
+import { formatPrice } from '@/lib/utils';
+import { inShillings, type GuestPricing } from '@/lib/dailyRates';
+import { useRates } from '@/contexts/RatesContext';
 
 interface BookingProperty {
   propertyId: string;
@@ -43,12 +46,7 @@ interface BookingProperty {
   propertyType: string;
 }
 
-interface BookingPricing {
-  total: number;
-  currency: string;
-  numberOfNights: number;
-  nightlyRate: number;
-}
+type BookingPricing = GuestPricing;
 
 interface Booking {
   bookingId: string;
@@ -77,6 +75,7 @@ const STATUS_BADGE: Record<string, { label: string; classes: string }> = {
 export default function MyBookingsPage() {
   const { isAuthenticated, isLoading: authLoading } = useAuth();
   const { copy, sw } = useStayCopy();
+  const rates = useRates();
   const router = useRouter();
   const [showAuth, setShowAuth] = useState(false);
   const [loadError, setLoadError] = useState(false);
@@ -193,9 +192,9 @@ export default function MyBookingsPage() {
     return new Date(y, m - 1, d).toLocaleDateString(sw ? 'sw-TZ' : 'en-GB', { month: 'short', day: 'numeric' });
   }
 
-  function formatPrice(amount: number, currency: string) {
-    if (currency === 'USD') return `$${amount.toLocaleString()}`;
-    return `TZS ${amount.toLocaleString()}`;
+  function bookingTotal(pricing: BookingPricing) {
+    const { total, currency } = inShillings(pricing, rates);
+    return formatPrice(total, currency);
   }
 
   function daysUntil(dateStr: string): number {
@@ -381,7 +380,7 @@ export default function MyBookingsPage() {
                       {booking.numberOfGuests} {copy(booking.numberOfGuests > 1 ? 'guests' : 'guest')}
                     </span>
                     <span className="ml-auto text-sm font-bold text-ink-900">
-                      {formatPrice(booking.pricing.total, booking.pricing.currency)}
+                      {bookingTotal(booking.pricing)}
                     </span>
                   </div>
                 </div>

@@ -7,6 +7,7 @@ import { ConditionalFooter } from '@/components/layout/ConditionalFooter';
 import { ClientProviders } from '@/components/providers/ClientProviders';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
+import { getDailyRates } from '@/lib/dailyRates';
 import WhatsAppFAB from '@/components/ui/WhatsAppFAB';
 import { GoogleAdsMeasurement } from '@/components/analytics/GoogleAdsMeasurement';
 
@@ -72,18 +73,19 @@ export const viewport: Viewport = {
   interactiveWidget: 'resizes-content',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const rates = await getDailyRates();
   return (
     <html lang="en" suppressHydrationWarning>
       <body
         className={`${dmSans.variable} font-sans bg-white text-ink-900`}
         suppressHydrationWarning
       >
-        <ClientProviders>
+        <ClientProviders rates={rates}>
           <ConditionalHeader />
           <main className="min-h-screen">{children}</main>
           <ConditionalFooter />

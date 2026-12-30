@@ -9,6 +9,9 @@ import { GraphQLClient } from '@/lib/graphql-client';
 import { getBooking } from '@/graphql/queries';
 import { useAuth } from '@/contexts/AuthContext';
 import { formatPrice, calculateNights } from '@/lib/utils';
+import { inShillings } from '@/lib/dailyRates';
+import { useRates } from '@/contexts/RatesContext';
+import { ListedPrice } from '@/components/property/GuestPrice';
 import { CheckCircleIcon, ExclamationCircleIcon, CreditCardIcon } from '@heroicons/react/24/outline';
 import { PaymentFlow } from '@/components/payment/PaymentFlow';
 import { resolveGuestManualPaymentOptions } from '@/lib/guestManualPaymentOptions';
@@ -19,6 +22,7 @@ export default function PayBookingPage() {
   const params = useParams();
   const searchParams = useSearchParams();
   const { copy, sw } = useStayCopy();
+  const rates = useRates();
   const router = useRouter();
   const { isAuthenticated } = useAuth();
 
@@ -67,8 +71,10 @@ export default function PayBookingPage() {
     fetchBooking();
   }, [bookingId]);
 
-  const total = booking?.pricing?.total || 0;
-  const currency = booking?.pricing?.currency || 'TZS';
+  const listed = booking?.pricing;
+  const guestPricing = listed && inShillings(listed, rates);
+  const total = guestPricing?.total || 0;
+  const currency = guestPricing?.currency || 'TZS';
   const nights = booking ? calculateNights(booking.checkInDate, booking.checkOutDate) : 0;
   const guestName = booking?.guestName || booking?.guest?.firstName || 'Guest';
   const manualPaymentOptions = bookingId
@@ -193,6 +199,7 @@ export default function PayBookingPage() {
         <p className="text-3xl font-bold text-ink-900 tracking-tight">
           {formatPrice(total, currency)}
         </p>
+        {listed && <ListedPrice amount={listed.total} currency={listed.currency} className="text-sm text-ink-500" />}
         <p className="text-xs text-ink-400 mt-1">
           {guestName} · Total due
         </p>

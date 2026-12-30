@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { PropertyCard } from '@/components/property/PropertyCard';
 import type { Property } from '@/lib/home-stays';
-import { BASE_URL, formatNightly, priceStats } from '@/lib/seo/stayPages';
+import { BASE_URL, formatNightly, priceStats, type PriceStats } from '@/lib/seo/stayPages';
+import { getDailyRates } from '@/lib/dailyRates';
 
 interface Crumb {
   name: string;
@@ -29,15 +30,14 @@ interface Props {
 
 const MAX_CARDS = 24;
 
-function buildFaq(topic: string, stays: Property[]) {
-  const stats = priceStats(stays);
+function buildFaq(topic: string, stays: Property[], stats: PriceStats) {
   const instant = stays.filter((s) => s.instantBookEnabled).length;
   const faq: { q: string; a: string }[] = [];
 
   if (stats.currency && stats.min && stats.median && stats.max) {
     faq.push({
       q: `How much do ${topic} cost?`,
-      a: `Across the ${stats.count} listings on ndotoni Stays priced in ${stats.currency}, nightly rates run from about ${formatNightly(stats.min, stats.currency)} to ${formatNightly(stats.max, stats.currency)}, with a typical (median) rate near ${formatNightly(stats.median, stats.currency)}. Cleaning fees, taxes and guest numbers can change the total, so add your dates to see the full price.`,
+      a: `Across the ${stats.count} listings on ndotoni Stays with prices in ${stats.currency}, nightly rates run from about ${formatNightly(stats.min, stats.currency)} to ${formatNightly(stats.max, stats.currency)}, with a typical (median) rate near ${formatNightly(stats.median, stats.currency)}. Cleaning fees, taxes and guest numbers can change the total, so add your dates to see the full price.`,
     });
   }
 
@@ -62,9 +62,9 @@ function buildFaq(topic: string, stays: Property[]) {
 }
 
 /** Server component – everything is in the initial HTML for crawlers. */
-export default function StayLanding({ h1, topic, intro, tips, stays, breadcrumbs, chips, chipsHeading, searchHref }: Props) {
-  const stats = priceStats(stays);
-  const faq = buildFaq(topic, stays);
+export default async function StayLanding({ h1, topic, intro, tips, stays, breadcrumbs, chips, chipsHeading, searchHref }: Props) {
+  const stats = priceStats(stays, await getDailyRates());
+  const faq = buildFaq(topic, stays, stats);
   const cards = stays.slice(0, MAX_CARDS);
   const abs = (href: string) => (href.startsWith('http') ? href : `${BASE_URL}${href}`);
 
